@@ -1,0 +1,29 @@
+# Example command: docker compose run php8.4 vendor/bin/phpunit tests/Functional/Net/SFTPCopyTest.php
+services:
+  php8.4:
+    image: php:8.4
+    volumes:
+      - .:$PWD
+    working_dir: $PWD
+    environment:
+      - PHPSECLIB_SSH_HOSTNAME=openssh-server
+      - PHPSECLIB_SSH_USERNAME=phpseclib
+      - PHPSECLIB_SSH_PASSWORD=password
+      - PHPSECLIB_SSH_PORT=2222
+      - PHPSECLIB_SSH_HOME=/config
+    depends_on:
+      - openssh-server
+  openssh-server:
+    image: lscr.io/linuxserver/openssh-server:latest
+    container_name: openssh-server
+    hostname: openssh-server
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - PASSWORD_ACCESS=true
+      - USER_PASSWORD=password
+      - USER_NAME=phpseclib
+    restart: unless-stopped
+    # ports:
+    #   - 2222:2222

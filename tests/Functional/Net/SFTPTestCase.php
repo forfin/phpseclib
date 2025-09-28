@@ -29,7 +29,7 @@ abstract class SFTPTestCase extends PhpseclibFunctionalTestCase
         parent::setUp();
         $this->scratchDir = uniqid('phpseclib-sftp-scratch-');
 
-        $this->sftp = new SFTP($this->getEnv('SSH_HOSTNAME'));
+        $this->sftp = new SFTP($this->getEnv('SSH_HOSTNAME'), (int) $this->getEnv('SSH_PORT') ?? 22);
         $this->assertTrue($this->sftp->login(
             $this->getEnv('SSH_USERNAME'),
             $this->getEnv('SSH_PASSWORD')
